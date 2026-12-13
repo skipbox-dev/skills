@@ -2,7 +2,11 @@
 
 A skill that teaches AI coding agents how to move GitHub Actions jobs to [Skipbox](https://skipbox.dev): cheap, fast GitHub Actions runners, unlimited for a flat monthly price.
 
-Ask your agent to "make our GitHub Actions cheaper" or "move CI to Skipbox", and it finds the jobs worth moving, changes their `runs-on` line, adds the setup steps the job needs, and opens a pull request. You install the GitHub App; the agent does the rest.
+Ask your agent to "make our GitHub Actions cheaper" or "move CI to Skipbox", and it finds the jobs worth moving, changes their `runs-on` line, adds the setup steps the job needs, and opens a pull request. Install the GitHub App and review the workflow changes before merging.
+
+## Estimate the monthly cost
+
+[Compare monthly plans for your job matrix](https://skipbox.dev/guides/skipbox-pricing-matrix-jobs?ref=github-skills-readme#calculator). Enter the number of jobs, minutes per job and target time. Include `max-parallel` if your workflow sets it. Share the result with your team before installing the app.
 
 ## Install
 
@@ -29,7 +33,7 @@ Copy [`skills/skipbox-github-runners/SKILL.md`](skills/skipbox-github-runners/SK
 |---|---|
 | [`skipbox-github-runners`](skills/skipbox-github-runners/SKILL.md) | Which jobs to move, the one-line `runs-on` change, labels and sizes, what the runner image has, the caches that stay between jobs, how many jobs run at once, and fixes for a job that fails or stays queued |
 
-The skill states no prices. It tells the agent to read them from [skipbox.dev/pricing.md](https://skipbox.dev/pricing.md), so they are current.
+The agent checks [skipbox.dev/pricing.md](https://skipbox.dev/pricing.md) for current prices.
 
 ## Links
 
