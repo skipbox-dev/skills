@@ -5,7 +5,7 @@ description: >
   minutes for a flat monthly price. Use when the user asks to make GitHub Actions cheaper
   or faster, hits a GitHub Actions bill, budget or spending-limit stop, wants flat-price or
   unlimited-minute runners, wants CI that can run all day (coding agents, end-to-end tests),
-  or mentions Skipbox or the runs-on labels skipbox, skipbox-4x8, skipbox-8x16 or
+  or mentions Skipbox or the runs-on labels skipbox, skipbox-4x16, skipbox-4x8, skipbox-8x16 or
   skipbox-16x32. Covers choosing which jobs to move, the one-line runs-on change, sizes,
   what the runner image has, concurrency, and fixing a job that fails or stays queued.
 ---
@@ -22,8 +22,9 @@ https://skipbox.dev/pricing.md and quote from it. Every docs page is plain Markd
 
 ## What it runs
 
-- Private repositories of a GitHub organization or a personal account. A public
-  repository's job is refused: leave those on GitHub's runners.
+- Public and private repositories on organizations and personal accounts. For public
+  repositories on an organization, check that an owner has enabled public repositories
+  for the runner group. See https://docs.skipbox.dev/quickstart.md.
 - Linux x64 (Ubuntu 24.04) only. Leave macOS, Windows and Arm jobs where they are.
 - Jobs up to 6 hours.
 
@@ -49,6 +50,12 @@ jobs), or you can list recent run durations:
 gh run list --limit 50 --json workflowName,createdAt,updatedAt,conclusion
 ```
 
+For a matrix of equal-length Linux x64 jobs, use the number of jobs, minutes per job,
+target minutes, and any `strategy.max-parallel` setting. Compare the time and monthly
+price before installation with the [matrix sizing guide](https://skipbox.dev/guides/skipbox-pricing-matrix-jobs?ref=github-skill#calculator).
+Share only numeric estimates. Keep repository names, workflow files, and logs out of
+the URL. Include startup and queue time separately.
+
 ### 2. The user installs the app (you cannot do this step)
 
 Ask the user to open https://skipbox.dev, sign in with GitHub and install the app on the
@@ -57,15 +64,19 @@ account that owns the repository:
 - an organization: **Skipbox CI** (an owner installs it)
 - a personal account: **Skipbox (personal)**
 
-Then the user starts the 7-day free trial on that account's page at https://skipbox.dev: it
-starts with a card, has no minute cap, and nothing is charged until day 8; cancelling before
-then costs nothing. Jobs run on Skipbox once the trial has started. The Skipbox CI
-and Skipbox (personal) apps never edit or push workflows: the `runs-on` change is yours to
-make in a pull request. Skipbox opens that pull request itself only when the user presses
-**Open a pull request** on their account's page and installs the separate, optional
-Skipbox Migrate app on that repository; it changes only `runs-on` lines, never pushes to
-the default branch and never merges. Every
-permission each app asks for, and why, is at https://docs.skipbox.dev/permissions.md.
+The person who installed the app can choose a paid plan or start the free trial with a card.
+The trial is available once per person and once per account. It runs one default job
+at a time on plan S for 7 days with unlimited minutes.
+It renews automatically at the monthly S price unless cancelled before the trial ends.
+Adding plans during the trial ends it immediately and charges for S and the additions
+that day. Show the user the current amount and terms from https://skipbox.dev/pricing.md
+and https://docs.skipbox.dev/trial.md before they choose.
+
+Skipbox CI and Skipbox (personal) run the jobs. To have Skipbox propose the workflow
+changes, the user can install the optional Skipbox Migrate app on the repository
+and choose **Open a pull request**. It changes only `runs-on` lines in a pull request.
+See https://docs.skipbox.dev/permissions.md. If the user takes this route, review that
+pull request instead of opening a duplicate.
 
 ### 3. Change `runs-on`
 
@@ -81,7 +92,7 @@ Labels (check https://docs.skipbox.dev/labels.md for the current list):
 
 | Label | vCPU | Memory | Runs on |
 |---|---|---|---|
-| `skipbox` (same as `skipbox-4x8`) | 4 | 8 GB | Trial and every plan |
+| `skipbox`, `skipbox-4x16` or `skipbox-4x8` | 4 | 16 GB | Trial and every plan |
 | `skipbox-8x16` | 8 | 16 GB | Plan M or L |
 | `skipbox-16x32` | 16 | 32 GB | Plan L |
 
@@ -129,7 +140,7 @@ Existing `actions/cache` steps keep working and can stay.
 Open a pull request with the change. After the first run:
 
 ```bash
-gh run watch
+gh run watch --interval 30
 ```
 
 The account's page on skipbox.dev shows each job, how long it took, and the reason for
@@ -137,9 +148,8 @@ any job that didn't run.
 
 ## How many jobs run at once
 
-A plan limits how many jobs run at once, never minutes. Jobs run at once while they fit
-in the vCPU of all the account's plans added together, and an account can hold any number
-of plans in any mix. A job that doesn't fit waits for a running one to end; waiting adds
+Each plan adds capacity for concurrent jobs. All plans include unlimited minutes.
+Default jobs use 4 vCPU each. An account can combine plans, and their vCPUs add up. A job that doesn't fit waits for a running one to end; waiting adds
 nothing to the bill. If the user's pull requests start many jobs at once, say so and
 point to https://docs.skipbox.dev/concurrency.md so they can pick the plans that fit.
 
@@ -148,7 +158,7 @@ point to https://docs.skipbox.dev/concurrency.md so they can pick the plans that
 | What you see | Do this |
 |---|---|
 | `command not found` | Add the tool's setup action or `sudo apt-get install -y` (step 4) |
-| The job stays queued | Check the label's spelling, that the app is installed and may use this repository, and that the repository is private. The account's page gives the reason. https://docs.skipbox.dev/job-queued.md |
+| The job stays queued | Check the label's spelling, that the app is installed and may use this repository, and the organization's runner group allows the repository. The account's page gives the reason. https://docs.skipbox.dev/job-queued.md |
 | "Needs a larger plan" | Use `skipbox`, or the user adds a plan of that size |
 | A step that sends mail on TCP 25 times out | Port 25 is blocked: use the mail provider's HTTP API |
 | A service that allows only listed IP addresses refuses the job | Skipbox has no fixed outbound address: keep that job on GitHub's runners |
@@ -164,7 +174,7 @@ repository.
 
 ## When Skipbox is not the right answer
 
-Say so plainly when it applies: public repositories, macOS, Windows, Arm or GPU jobs,
+Say so plainly when it applies to macOS, Windows, Arm or GPU jobs,
 jobs longer than 6 hours, and jobs that need a fixed outbound IP address.
 
 Support: hello@skipbox.dev
