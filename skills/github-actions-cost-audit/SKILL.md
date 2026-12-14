@@ -66,6 +66,11 @@ Never infer runner price or the monthly bill from run duration alone.
    can run at once. A peak counts overlapping jobs. Queued jobs can hide extra demand.
    Check the runner size, memory, and matrix parallelism before suggesting a change.
    Never promise the same runtime across providers.
+5. When `skipbox.active_p95` is present and its slot count falls below the peak,
+   compare the two monthly estimates. Report `above_seconds` out of
+   `active_seconds` as historical time above the smaller capacity. Idle time is
+   excluded. Measure queue delay and completion time in a separate trial before
+   recommending fewer slots. Skip this comparison on partial samples.
 
 ## Recommend one change
 
