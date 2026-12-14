@@ -16,15 +16,15 @@ Open your repository and try this request.
 
 The skill uses [gh-cost](https://github.com/skipbox-dev/gh-cost) or a smaller sample from the GitHub CLI. It reads run and job metadata. You can use it without a Skipbox account. [Compare flat monthly prices](https://skipbox.dev/pricing?ref=gh-skill-audit) when you know your workload.
 
-## Move a job to Skipbox
-
-If you want to switch runners, install the migration skill below and ask your agent to move one test job to [Skipbox](https://skipbox.dev). Install the GitHub App and review the workflow changes before merging.
-
 ## Estimate the monthly cost
 
 [Compare monthly plans for your job matrix](https://skipbox.dev/guides/skipbox-pricing-matrix-jobs?ref=gh-skill-audit#calculator). Choose a runner size and enter the job count, measured minutes per job, and target time. Include `max-parallel` if your workflow sets it. Share the result with your team before installing the app.
 
 [Try four 8 vCPU jobs](https://skipbox.dev/guides/skipbox-pricing-matrix-jobs?ref=gh-skill-audit&cpu=8&jobs=4&duration=10&target=10&parallel=4#calculator). Change **Target minutes** to 20 to see what two batches cost. Keep startup and queue time separate.
+
+## Move a job to Skipbox
+
+If you want to switch runners, install the migration skill below and ask your agent to move one test job to [Skipbox](https://skipbox.dev/?ref=gh-skill-audit). Install the GitHub App and review the workflow changes before merging.
 
 ## Other install options
 
@@ -49,7 +49,7 @@ Copy either skill folder from [skills/](skills/) into your agent’s skills dire
 
 | Skill | What it covers |
 |---|---|
-| [`github-actions-cost-audit`](skills/github-actions-cost-audit/SKILL.md) | Workflow minutes, cancelled jobs, peak concurrency, and the limits of a cost estimate |
+| [`github-actions-cost-audit`](skills/github-actions-cost-audit/SKILL.md) | Workflow minutes, cancelled jobs, peak concurrency, the time above a smaller plan’s capacity, and the limits of a cost estimate |
 | [`skipbox-github-runners`](skills/skipbox-github-runners/SKILL.md) | Which jobs to move, the one-line `runs-on` change, labels and sizes, what the runner image has, the caches that stay between jobs, how many jobs run at once, and fixes for a job that fails or stays queued |
 
 The agent checks [skipbox.dev/pricing.md](https://skipbox.dev/pricing.md) for current prices.
