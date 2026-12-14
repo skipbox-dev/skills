@@ -50,11 +50,19 @@ jobs), or you can list recent run durations:
 gh run list --limit 50 --json workflowName,createdAt,updatedAt,conclusion
 ```
 
-For a matrix of equal-length Linux x64 jobs, use the number of jobs, minutes per job,
-target minutes, and any `strategy.max-parallel` setting. Compare the time and monthly
-price before installation with the [matrix sizing guide](https://skipbox.dev/guides/skipbox-pricing-matrix-jobs?ref=github-skill#calculator).
-Share only numeric estimates. Keep repository names, workflow files, and logs out of
-the URL. Include startup and queue time separately.
+For equal-length Linux x64 jobs ready together, use the [matrix calculator](https://skipbox.dev/guides/skipbox-pricing-matrix-jobs?ref=gh-skill-audit#calculator).
+Select the target CPU size and check peak RAM including services. Both 4 and 8 vCPU
+jobs get 16 GB. A job needing 32 GB requires the 16 vCPU size. For Depot and
+Blacksmith, [check the runner mapping](https://skipbox.dev/guides/migrate-from-depot-and-blacksmith)
+and any separate build service before changing a label.
+
+Use the measured time on that size. If the target runtime is unknown, label the
+estimate provisional. Reserve time for startup and queues. For the remaining test
+window, each slot can finish `floor(window / minutes_per_job)` jobs. If zero, a
+larger parallel budget cannot meet the target. Otherwise divide job count by that
+capacity and round up. Check the result against `strategy.max-parallel` and other
+repositories sharing the same account. Share only numeric estimates. Keep private
+metadata and logs out of URLs.
 
 ### 2. The user installs the app (you cannot do this step)
 

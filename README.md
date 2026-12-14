@@ -22,7 +22,9 @@ If you want to switch runners, install the migration skill below and ask your ag
 
 ## Estimate the monthly cost
 
-[Compare monthly plans for your job matrix](https://skipbox.dev/guides/skipbox-pricing-matrix-jobs?ref=github-skills-readme#calculator). Enter the number of jobs, minutes per job and target time. Include `max-parallel` if your workflow sets it. Share the result with your team before installing the app.
+[Compare monthly plans for your job matrix](https://skipbox.dev/guides/skipbox-pricing-matrix-jobs?ref=gh-skill-audit#calculator). Choose a runner size and enter the job count, measured minutes per job, and target time. Include `max-parallel` if your workflow sets it. Share the result with your team before installing the app.
+
+[Try four 8 vCPU jobs](https://skipbox.dev/guides/skipbox-pricing-matrix-jobs?ref=gh-skill-audit&cpu=8&jobs=4&duration=10&target=10&parallel=4#calculator). Change **Target minutes** to 20 to see what two batches cost. Keep startup and queue time separate.
 
 ## Other install options
 

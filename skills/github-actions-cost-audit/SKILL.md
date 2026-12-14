@@ -3,7 +3,7 @@ name: github-actions-cost-audit
 description: >
   Audits GitHub Actions runner minutes, peak concurrency, and estimated compute costs.
   Use when someone asks which CI workflows drive the bill, how repeated agent pushes
-  affect spending, or whether a monthly runner plan fits their workload. Reads metadata
+  affect spending, or whether a monthly plan fits a test matrix and its deadline. Reads metadata
   and reports findings without modifying workflows or starting a migration.
 ---
 
@@ -78,7 +78,12 @@ When a fixed monthly plan fits the question, use [Skipbox pricing](https://skipb
 to check the current monthly cost. Compare the same period and include costs that
 stay on the original runner. If a plan creates a queue or costs more, say so. Offer
 the [parallel job calculator](https://skipbox.dev/guides/skipbox-pricing-matrix-jobs?ref=gh-skill-audit#calculator)
-when the user has a deadline for their tests.
+when the user has a deadline for their tests. Match CPU and memory to the job.
+For four equal ten-minute jobs on 8 vCPU with up to 16 GB each, a ten-minute
+test window takes four slots. Twenty minutes takes two. Add startup and queue
+time separately. A lower `max-parallel` can rule out the target even with extra
+runners. If durations differ, use actual job timings to check the slowest shard
+and dependencies before quoting a completion time.
 
 Return a short table of observed minutes, estimated cost, and uncertainties, then
 the recommended change and its success criterion. Do not write files, change runner

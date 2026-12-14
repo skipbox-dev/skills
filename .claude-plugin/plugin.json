@@ -1,7 +1,7 @@
 {
   "name": "skipbox",
   "displayName": "Skipbox",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Audit GitHub Actions costs and move selected workflows to flat-rate Skipbox runners.",
   "author": { "name": "Fluxenic Inc.", "url": "https://skipbox.dev" },
   "homepage": "https://skipbox.dev",
