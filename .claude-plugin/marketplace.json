@@ -3,11 +3,12 @@
   "owner": {
     "name": "Skipbox"
   },
+  "metadata": { "description": "Audit CI costs and move GitHub Actions jobs to Skipbox." },
   "plugins": [
     {
       "name": "skipbox",
       "source": "./",
-      "description": "Move GitHub Actions jobs to Skipbox: cheap, fast runners with unlimited minutes for a flat monthly price"
+      "description": "Audit GitHub Actions costs and move selected workflows to flat-rate Skipbox runners."
     }
   ]
 }
